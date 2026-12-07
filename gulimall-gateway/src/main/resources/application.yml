@@ -17,7 +17,7 @@ spring:
             - Path=/api/product/**
           filters:
             - RewritePath=/api/?(?<segment>.*), /$\{segment}
-
+          # 配置第三方的路由
         - id: third_party_route
           uri: lb://gulimall-third-party
           predicates:

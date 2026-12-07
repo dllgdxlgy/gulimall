@@ -4,8 +4,8 @@ spring:
       discovery:
         server-addr: 127.0.0.1:8848
     alicloud:
-      access-key:
-      secret-key:
+      access-key: GTAI5t7BTmkH8TH8VDNEHJuT
+      secret-key: 7BhLJVVM4yWD4kKSVNpReZsvkZKhIZ
       oss:
         endpoint: https://oss-cn-beijing.aliyuncs.com
         bucket: gulimall-lgy
