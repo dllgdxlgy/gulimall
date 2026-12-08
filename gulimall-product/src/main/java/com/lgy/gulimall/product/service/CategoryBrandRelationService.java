@@ -2,8 +2,10 @@ package com.lgy.gulimall.product.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.lgy.common.utils.PageUtils;
+import com.lgy.gulimall.product.entity.BrandEntity;
 import com.lgy.gulimall.product.entity.CategoryBrandRelationEntity;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -22,5 +24,12 @@ public interface CategoryBrandRelationService extends IService<CategoryBrandRela
     void updateBrand(Long brandId, String name);
 
     void updateCategory(Long catId, String name);
+
+    /**
+     * 查询指定分类下的品牌信息
+     * @param catId
+     * @return
+     */
+    List<BrandEntity> getBrandByCatId(Long catId);
 }
 

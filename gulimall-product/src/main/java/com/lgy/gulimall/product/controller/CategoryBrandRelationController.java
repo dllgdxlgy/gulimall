@@ -1,11 +1,18 @@
 package com.lgy.gulimall.product.controller;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 //import org.apache.shiro.authz.annotation.RequiresPermissions;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.lgy.gulimall.product.Vo.BrandVo;
+import com.lgy.gulimall.product.entity.BrandEntity;
 import org.bouncycastle.est.LimitedSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -42,6 +49,33 @@ public class CategoryBrandRelationController {
         //PageUtils page = categoryBrandRelationService.queryPage(params);
 
         return R.ok().put("data", data);
+    }
+
+    /**
+     * Controller 下应该做的事情（与工作有出路）
+     * 1. 数据校验
+     * 2. 业务处理
+     * 3. 数据返回
+     *
+     *
+     * 查询指定分类下的品牌信息
+     *
+     * @param catId
+     * @return
+     */
+     // /api/product/categorybrandrelation/brands/list?t=1796718136236&catId=225
+    @GetMapping("/brands/list")
+    public R relationBrandList(@RequestParam("catId") Long catId){
+
+        List<BrandEntity> list = categoryBrandRelationService.getBrandByCatId(catId);
+
+        List<BrandVo> collect = Optional.ofNullable(list).orElse(new ArrayList<>()).stream().map(item -> {
+            BrandVo vo = new BrandVo();
+            vo.setBrandId(item.getBrandId());
+            vo.setBrandName(item.getName());
+            return vo;
+        }).collect(Collectors.toList());
+        return R.ok().put("data", collect);
     }
 
     /**
